@@ -1,0 +1,1601 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Caroling 2026</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --red: #b40024;
+  --dark: #300006;
+  --gold: #ffd36a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Montserrat', Arial, sans-serif;
+  color: white;
+  background: #350008;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(ellipse at 50% 15%, #c20b30, transparent 60%),
+    radial-gradient(ellipse at bottom, #65000e, transparent 65%),
+    linear-gradient(145deg, #360007, #870014, #250004);
+}
+
+/* ==========================
+   FALLING SNOW
+========================== */
+
+#snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* ==========================
+   CHRISTMAS LIGHTS
+========================== */
+
+.lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.bulb {
+  width: 10px;
+  height: 15px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: #ffe58a;
+  box-shadow: 0 0 12px #ffe58a, 0 0 25px #ffcf4b;
+  animation: twinkle 1s infinite alternate;
+}
+
+.bulb:nth-child(2n) {
+  background: #ff304c;
+  box-shadow: 0 0 15px #ff304c;
+}
+
+.bulb:nth-child(3n) {
+  background: #35ff8a;
+  box-shadow: 0 0 15px #35ff8a;
+}
+
+@keyframes twinkle {
+  from { opacity: .4; transform: scale(.8); }
+  to { opacity: 1; transform: scale(1.2); }
+}
+
+/* ==========================
+   FLYING SANTA
+========================== */
+
+.santa-flight {
+  position: fixed;
+  top: 270px;
+  left: -350px;
+  z-index: 4;
+  font-size: 55px;
+  white-space: nowrap;
+  pointer-events: none;
+  filter: drop-shadow(0 0 15px #ffd36a);
+  animation: flySanta 19s linear infinite;
+}
+
+@keyframes flySanta {
+  0% {
+    left: -350px;
+    transform: translateY(0) rotate(-5deg);
+  }
+
+  25% {
+    transform: translateY(-40px) rotate(3deg);
+  }
+
+  50% {
+    transform: translateY(15px) rotate(-3deg);
+  }
+
+  75% {
+    transform: translateY(-30px) rotate(4deg);
+  }
+
+  100% {
+    left: 115%;
+    transform: translateY(0) rotate(-5deg);
+  }
+}
+
+/* =====================================
+   RGB MOVING HEAD STAGE LIGHTS
+===================================== */
+
+.stage-light-rig {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.moving-light {
+  position: absolute;
+  bottom: 0;
+  width: 140px;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.light-left {
+  left: 12%;
+}
+
+.light-center {
+  left: calc(50% - 70px);
+}
+
+.light-right {
+  right: 12%;
+}
+
+/* LIGHT BEAMS */
+
+.beam {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  width: 250px;
+  height: 75vh;
+
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+
+  clip-path: polygon(
+    48% 100%,
+    52% 100%,
+    100% 0,
+    0 0
+  );
+
+  background: linear-gradient(
+    to top,
+    rgba(255,255,255,.8),
+    rgba(0,220,255,.22) 40%,
+    transparent 100%
+  );
+
+  filter: blur(7px);
+  opacity: .55;
+
+  animation:
+    beam-sweep 5s ease-in-out infinite alternate,
+    rgb-cycle 10s linear infinite;
+}
+
+.light-center .beam {
+  width: 300px;
+  height: 85vh;
+  animation-duration: 6s, 12s;
+  animation-delay: -2s, -3s;
+}
+
+.light-right .beam {
+  animation-duration: 4.5s, 9s;
+  animation-delay: -1s, -5s;
+}
+
+/* MOVING LEFT AND RIGHT */
+
+@keyframes beam-sweep {
+  0% {
+    transform: translateX(-50%) rotate(-32deg);
+  }
+
+  50% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+
+  100% {
+    transform: translateX(-50%) rotate(32deg);
+  }
+}
+
+/* RGB COLORS */
+
+@keyframes rgb-cycle {
+  0% {
+    filter: blur(7px) hue-rotate(0deg);
+  }
+
+  25% {
+    filter: blur(7px) hue-rotate(90deg);
+  }
+
+  50% {
+    filter: blur(7px) hue-rotate(180deg);
+  }
+
+  75% {
+    filter: blur(7px) hue-rotate(270deg);
+  }
+
+  100% {
+    filter: blur(7px) hue-rotate(360deg);
+  }
+}
+
+/* MOVING HEAD FIXTURE */
+
+.light-head {
+  position: absolute;
+  bottom: 20px;
+  width: 48px;
+  height: 35px;
+  border-radius: 12px 12px 8px 8px;
+  background: linear-gradient(145deg, #333, #050505);
+  border: 2px solid #777;
+  box-shadow: 0 0 15px #00eaff;
+  z-index: 2;
+  animation: head-glow 3s linear infinite;
+}
+
+.light-head::before {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  left: 12px;
+  top: 5px;
+  border-radius: 50%;
+  background: white;
+  box-shadow:
+    0 0 8px white,
+    0 0 18px cyan,
+    0 0 30px blue;
+}
+
+.light-base {
+  position: absolute;
+  bottom: 0;
+  width: 65px;
+  height: 22px;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(#555, #111);
+  border: 1px solid #888;
+  z-index: 3;
+  box-shadow: 0 0 15px #00eaff;
+}
+
+@keyframes head-glow {
+  0%, 100% { box-shadow: 0 0 15px red; }
+  25% { box-shadow: 0 0 20px blue; }
+  50% { box-shadow: 0 0 20px lime; }
+  75% { box-shadow: 0 0 20px violet; }
+}
+
+/* ==========================
+   HEADER
+========================== */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 7%;
+  position: relative;
+  z-index: 10;
+  background: #300006bb;
+  border-bottom: 1px solid #ffd36a66;
+}
+
+.logo {
+  color: var(--gold);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.logo span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: white;
+  margin-top: 5px;
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+/* ==========================
+   INTRO SCREEN
+========================== */
+
+#intro {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, #a90020, #300008 75%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  z-index: 100;
+}
+
+#intro h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(55px, 10vw, 95px);
+  color: var(--gold);
+  text-shadow: 0 0 30px #ffcf4c;
+  margin: 15px 0;
+}
+
+#intro p {
+  line-height: 2;
+}
+
+.intro-tree {
+  font-size: 95px;
+  animation: treeGlow 2s infinite alternate;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================
+   BUTTONS
+========================== */
+
+.btn {
+  border: 2px solid var(--gold);
+  border-radius: 40px;
+  padding: 14px 28px;
+  color: white;
+  background: linear-gradient(135deg, #d60028, #78000e);
+  font-weight: 800;
+  font-size: 13px;
+  box-shadow: 0 0 20px #ffca4844;
+  transition: .3s;
+  margin: 10px 5px;
+}
+
+.btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 30px var(--gold);
+}
+
+.btn.gold {
+  background: linear-gradient(135deg, #ffe7a1, #bd851f);
+  color: #4b0808;
+}
+
+/* ==========================
+   HERO
+========================== */
+
+.hero {
+  min-height: 650px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 80px 20px 50px;
+  position: relative;
+  z-index: 5;
+}
+
+.hero-tree {
+  font-size: 100px;
+  filter: drop-shadow(0 0 25px #ffd36a);
+  animation: treeGlow 2s infinite alternate;
+}
+
+@keyframes treeGlow {
+  from {
+    transform: scale(1);
+    filter: drop-shadow(0 0 10px #ffd36a);
+  }
+
+  to {
+    transform: scale(1.06);
+    filter: drop-shadow(0 0 35px #ffbb36);
+  }
+}
+
+.hero h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(65px, 10vw, 115px);
+  color: #fff0c2;
+  text-shadow: 0 0 15px #ffca48, 0 0 40px #e80026;
+  margin: 10px 0;
+}
+
+.subtitle {
+  font-size: clamp(16px, 3vw, 26px);
+  font-weight: 800;
+  color: var(--gold);
+  letter-spacing: 4px;
+}
+
+.description {
+  max-width: 600px;
+  line-height: 1.9;
+  color: #ffe6e6;
+  margin: 22px auto;
+}
+
+/* ==========================
+   SECTIONS
+========================== */
+
+section {
+  padding: 75px 7%;
+  text-align: center;
+  position: relative;
+  z-index: 5;
+}
+
+.section-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 55px;
+  color: var(--gold);
+  margin-bottom: 15px;
+  text-shadow: 0 0 20px #ffae33;
+}
+
+.section-desc {
+  color: #ffe0df;
+  margin-bottom: 30px;
+}
+
+/* ==========================
+   MUSIC PLAYER
+========================== */
+
+.music-container {
+  max-width: 720px;
+  margin: 30px auto;
+  background: linear-gradient(145deg, #850013, #350007);
+  border: 2px solid var(--gold);
+  border-radius: 25px;
+  padding: 28px;
+  box-shadow: 0 0 35px #e0003155;
+}
+
+.music-header {
+  color: var(--gold);
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 25px;
+}
+
+.song-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.album {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffce61, #970014);
+  border-radius: 15px;
+  font-size: 35px;
+}
+
+.song-name {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.song-subtitle {
+  font-size: 12px;
+  color: var(--gold);
+  margin-top: 7px;
+}
+
+.visualizer {
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+
+.bar {
+  height: 8px;
+  width: 6px;
+  border-radius: 10px;
+  background: var(--gold);
+}
+
+.visualizer.active .bar {
+  animation: equalizer .5s infinite alternate;
+}
+
+.bar:nth-child(2n) {
+  animation-delay: .2s !important;
+}
+
+.bar:nth-child(3n) {
+  animation-delay: .4s !important;
+}
+
+@keyframes equalizer {
+  from { height: 8px; }
+  to { height: 45px; }
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.control-btn {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  color: white;
+  background: #e00029;
+  font-size: 23px;
+  transition: .2s;
+}
+
+.control-btn:hover {
+  background: #ff3151;
+  transform: scale(1.1);
+}
+
+.volume {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 20px;
+}
+
+input[type=range] {
+  accent-color: var(--gold);
+  cursor: pointer;
+  max-width: 180px;
+}
+
+#status {
+  font-size: 12px;
+  color: var(--gold);
+  margin-top: 18px;
+  line-height: 1.6;
+}
+
+/* ==========================
+   FEATURE CARDS
+========================== */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+  max-width: 1000px;
+  margin: 30px auto;
+}
+
+.card {
+  padding: 30px 22px;
+  background: linear-gradient(145deg, #870015, #340007);
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 30px #ffce4c55;
+}
+
+.card .emoji {
+  font-size: 45px;
+  margin-bottom: 18px;
+}
+
+.card h3 {
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #ffe2e2;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+/* ==========================
+   DONATION SECTION
+========================== */
+
+.donation-container {
+  max-width: 750px;
+  margin: 30px auto;
+  padding: 30px 22px;
+  background: linear-gradient(145deg, #850013, #350007);
+  border: 2px solid var(--gold);
+  border-radius: 25px;
+  box-shadow: 0 0 35px #e0003155;
+}
+
+.donation-title {
+  color: var(--gold);
+  font-size: 23px;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.donation-message {
+  max-width: 520px;
+  margin: 0 auto 25px;
+  color: #ffe4df;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.qr-frame {
+  width: min(100%, 370px);
+  margin: 20px auto;
+  padding: 12px;
+  background: white;
+  border: 5px solid var(--gold);
+  border-radius: 18px;
+  box-shadow: 0 0 30px #ffd36a66;
+}
+
+.qr-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.qr-caption {
+  color: #ffd36a;
+  font-size: 12px;
+  margin: 12px 0 25px;
+}
+
+.payment-name {
+  color: var(--gold);
+  font-weight: 800;
+  margin-top: 20px;
+}
+
+.payment-note {
+  font-size: 11px;
+  color: #ffd9d9;
+  line-height: 1.8;
+  margin-top: 15px;
+}
+
+.donation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  max-width: 470px;
+  margin: 25px auto;
+}
+
+.donation-option {
+  background: #69000e;
+  border: 1px solid #c99b46;
+  border-radius: 13px;
+  padding: 18px 8px;
+  transition: .3s;
+}
+
+.donation-option:hover {
+  background: #a00020;
+  transform: translateY(-4px);
+  box-shadow: 0 0 20px #ffd36a55;
+}
+
+.donation-option strong {
+  display: block;
+  color: var(--gold);
+  font-size: 25px;
+  margin-bottom: 6px;
+}
+
+.donation-option span {
+  font-size: 11px;
+  color: #fff0dc;
+}
+
+.any-amount {
+  max-width: 470px;
+  margin: auto;
+  padding: 17px;
+  border: 1px dashed var(--gold);
+  border-radius: 13px;
+  color: #ffe6d1;
+  line-height: 1.8;
+}
+
+/* ==========================
+   GREETINGS
+========================== */
+
+.greeting {
+  max-width: 850px;
+  margin: auto;
+  padding: 45px 20px;
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  background: #76000e55;
+  border-radius: 20px;
+}
+
+.greeting p {
+  line-height: 2;
+  color: #ffe5df;
+}
+
+.greeting h3 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 45px;
+  color: var(--gold);
+  margin-top: 20px;
+}
+
+/* ==========================
+   FOOTER
+========================== */
+
+footer {
+  padding: 30px 15px;
+  background: #210004;
+  border-top: 1px solid #ffd36a66;
+  text-align: center;
+  color: #ffdfb1;
+  line-height: 2;
+  position: relative;
+  z-index: 5;
+}
+
+footer strong {
+  color: var(--gold);
+}
+
+/* ==========================
+   MOBILE RESPONSIVE
+========================== */
+
+@media(max-width: 700px) {
+
+  header {
+    flex-direction: column;
+    gap: 15px;
+    padding: 25px 10px;
+  }
+
+  nav {
+    gap: 14px;
+    justify-content: center;
+  }
+
+  nav a {
+    font-size: 10px;
+  }
+
+  .hero {
+    min-height: 570px;
+    padding-top: 70px;
+  }
+
+  .hero-tree {
+    font-size: 75px;
+  }
+
+  .music-container {
+    padding: 22px 12px;
+  }
+
+  .section-title {
+    font-size: 43px;
+  }
+
+  section {
+    padding: 55px 5%;
+  }
+
+  .santa-flight {
+    top: 110px;
+    font-size: 32px;
+    position: fixed;
+    z-index: 99999;
+    overflow: visible !important;
+    opacity: 1 !important;
+    filter: brightness(1.5) !important;
+}
+  .donation-container {
+    padding: 25px 12px;
+  }
+
+  .donation-grid {
+    gap: 8px;
+  }
+
+  .beam {
+    width: 160px;
+    height: 55vh;
+  }
+
+  .light-center .beam {
+    width: 190px;
+  }
+
+  .light-left {
+    left: 5%;
+  }
+
+  .light-right {
+    right: 5%;
+  }
+
+  .light-head {
+    transform: scale(.8);
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media(prefers-reduced-motion: reduce) {
+  .beam,
+  .light-head {
+    animation: none;
+  }
+}
+
+/* LOGO SIZE ONLY */
+.my-logo {
+    width: 200px;       /* Laki ng logo */
+    height: auto;
+    position: relative;
+    left: -20px;        /* Ilipat pakaliwa */
+    top: -5px;         /* Ilipat pataas */
+    bottom: -10;        /* Ilipat pababa */
+    object-fit: contain;
+}
+
+@media (max-width: 700px) {
+  .my-logo {
+    width: 240px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="background"></div>
+
+<!-- SNOW -->
+<canvas id="snow"></canvas>
+
+<!-- CHRISTMAS LIGHTS -->
+<div class="lights" id="lights"></div>
+
+<!-- FLYING SANTA -->
+<div class="santa-flight" aria-hidden="true">
+  🦌🦌🛷🎅
+</div>
+
+<!-- RGB MOVING HEADS -->
+<div class="stage-light-rig" aria-hidden="true">
+
+  <div class="moving-light light-left">
+    <div class="beam"></div>
+    <div class="light-head"></div>
+    <div class="light-base"></div>
+  </div>
+
+  <div class="moving-light light-center">
+    <div class="beam"></div>
+    <div class="light-head"></div>
+    <div class="light-base"></div>
+  </div>
+
+  <div class="moving-light light-right">
+    <div class="beam"></div>
+    <div class="light-head"></div>
+    <div class="light-base"></div>
+  </div>
+
+</div>
+
+<!-- INTRO SCREEN -->
+<div id="intro">
+
+  <div class="intro-tree">🎄</div>
+
+  <h1>Merry Christmas!</h1>
+
+  <p>Welcome to Christmas Caroling 2026</p>
+  <p>Let the magic of Christmas begin!</p>
+
+  <button class="btn gold" onclick="enterSite()">
+    🎅 ENTER CHRISTMAS
+  </button>
+
+</div>
+
+<!-- HEADER -->
+<header>
+
+  <div class="logo">
+
+  <img src="jevvz hat.png" class="my-logo" alt="My Logo">
+
+  <span class="tree-icon">🎄</span>
+
+  <div class="logo-text">
+    CHRISTMAS CAROLING
+    <span>2026 HOLIDAY CELEBRATION</span>
+  </div>
+
+</div>
+
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#music">MUSIC</a>
+    <a href="#features">FEATURES</a>
+    <a href="#donation">DONATE</a>
+    <a href="#greetings">GREETINGS</a>
+  </nav>
+
+</header>
+
+<!-- HERO -->
+<div class="hero" id="home">
+
+  <div class="hero-tree">🎄</div>
+
+  <h1>Merry Christmas!</h1>
+
+  <div class="subtitle">
+    CHRISTMAS CAROLING 2026
+  </div>
+
+  <p class="description">
+    Let the music fill the air and celebrate
+    the magic, joy, and spirit of Christmas!
+    Enjoy our Christmas Caroling Mix and share
+    the happiness with everyone.
+  </p>
+
+  <button class="btn gold" onclick="playMusic()">
+    ▶ PLAY CHRISTMAS MUSIC
+  </button>
+
+  <button class="btn" onclick="goTo('donation')">
+    ❤️ SEND A CHRISTMAS GIFT
+  </button>
+
+</div>
+
+<!-- MUSIC PLAYER -->
+<section id="music">
+
+  <h2 class="section-title">
+    Christmas Music Player
+  </h2>
+
+  <p class="section-desc">
+    Enjoy our special Christmas Caroling Mix!
+  </p>
+
+  <div class="music-container">
+
+    <div class="music-header">
+      🎵 ALL IN ONE CAROL SONG
+    </div>
+
+    <div class="song-info">
+
+      <div class="album">🎄</div>
+
+      <div style="text-align:left">
+
+        <div class="song-name">
+          Christmas Caroling Mix
+        </div>
+
+        <div class="song-subtitle">
+          All Christmas Songs in One
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="visualizer" id="visualizer">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+
+    <div class="controls">
+
+      <button
+        class="control-btn"
+        id="playBtn"
+        onclick="toggleMusic()">
+        ▶
+      </button>
+
+    </div>
+
+    <div class="volume">
+      🔊
+
+      <input
+        id="volume"
+        type="range"
+        min="0"
+        max="1"
+        step="0.01"
+        value="0.5"
+        oninput="setVolume(this.value)">
+    </div>
+
+    <p id="status">
+      Ready to play Christmas music!
+    </p>
+
+  </div>
+
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+
+  <h2 class="section-title">
+    Christmas Celebration
+  </h2>
+
+  <p class="section-desc">
+    Celebrate the joy and magic of Christmas!
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="emoji">🔔</div>
+      <h3>Christmas Music</h3>
+      <p>
+        Enjoy our special All In One Christmas Caroling Mix.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🎅</div>
+      <h3>Santa Claus</h3>
+      <p>
+        Watch Santa fly across the Christmas sky with his reindeer.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">❄️</div>
+      <h3>Winter Magic</h3>
+      <p>
+        Enjoy beautiful falling snow and glowing Christmas lights.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🌈</div>
+      <h3>RGB Light Show</h3>
+      <p>
+        Enjoy colorful moving head stage lights sweeping across the Christmas background.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- DONATION SECTION -->
+<section id="donation">
+
+  <h2 class="section-title">
+    Christmas Donations
+  </h2>
+
+  <p class="section-desc">
+    Share the joy. Spread the Christmas spirit.
+  </p>
+
+  <div class="donation-container">
+
+    <div class="donation-title">
+      ❤️ SUPPORT OUR CHRISTMAS CAROLING
+    </div>
+
+    <p class="donation-message">
+      Your kindness and generosity will make our
+      Christmas more meaningful. If you would like
+      to support our Christmas Caroling, you can
+      send your gift using the QR code below.
+      Any amount is sincerely appreciated!
+    </p>
+
+    <!-- MARI BANK QR CODE -->
+    <div class="qr-frame">
+
+      <img
+        src="payment-qr.webp"
+        alt="MariBank InstaPay Payment QR Code"
+        loading="lazy">
+
+    </div>
+
+    <div class="qr-caption">
+      📱 SCAN TO SEND YOUR CHRISTMAS GIFT
+    </div>
+
+    <div class="payment-name">
+      MariBank / InstaPay
+      <br>
+      Account Name: Jayvee Ariz.
+      <br>
+      Account ending: 9730
+    </div>
+
+    <h3 style="color:#ffd36a;margin-top:30px">
+      🎁 Suggested Donations
+    </h3>
+
+    <div class="donation-grid">
+
+      <div class="donation-option">
+        <strong>₱20</strong>
+        <span>Christmas Supporter</span>
+      </div>
+
+      <div class="donation-option">
+        <strong>₱50</strong>
+        <span>Merry Giver</span>
+      </div>
+
+      <div class="donation-option">
+        <strong>₱100</strong>
+        <span>Christmas Sponsor</span>
+      </div>
+
+      <div class="donation-option">
+        <strong>₱200</strong>
+        <span>Santa's Helper</span>
+      </div>
+
+      <div class="donation-option">
+        <strong>₱500</strong>
+        <span>Christmas Angel</span>
+      </div>
+
+      <div class="donation-option">
+        <strong>ANY AMOUNT</strong>
+        <span>Generous Heart</span>
+      </div>
+
+    </div>
+
+    <div class="any-amount">
+      ✨ No required amount. Give only what you wish.
+      Every little gift is appreciated!
+    </div>
+
+    <p class="payment-note">
+
+      <strong>HOW TO SEND YOUR GIFT:</strong>
+
+      <br>
+      1. Open your supported banking or payment app.
+
+      <br>
+      2. Scan the MariBank QR code.
+
+      <br>
+      3. Verify the recipient name and payment details.
+
+      <br>
+      4. Enter your chosen amount and confirm.
+
+      <br><br>
+
+      Please always verify the recipient details
+      before sending your payment.
+
+    </p>
+
+  </div>
+
+</section>
+
+<!-- CHRISTMAS GREETINGS -->
+<section id="greetings">
+
+  <h2 class="section-title">
+    Christmas Greetings
+  </h2>
+
+  <div class="greeting">
+
+    <p>
+      May your Christmas be filled with love,
+      happiness, laughter, and wonderful memories.
+      May the coming year bring you success,
+      peace, and countless blessings.
+    </p>
+
+    <h3>Merry Christmas!</h3>
+
+    <p style="color:#ffd36a;font-weight:bold">
+      AND HAPPY NEW YEAR 2027!
+    </p>
+
+    <div style="font-size:55px;margin-top:20px">
+      🎅 🎄 🎁 ❄️
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+  🎄 <strong>Christmas Caroling 2026</strong>
+
+  <br>
+
+  Made with ❤️ and Christmas spirit.
+
+  <br>
+
+  <small>Let the Christmas magic shine!</small>
+
+</footer>
+
+<script>
+
+/* ==========================
+   CHRISTMAS LIGHTS
+========================== */
+
+const lights = document.getElementById("lights");
+
+for(let i = 0; i < 35; i++) {
+
+  const bulb = document.createElement("div");
+
+  bulb.className = "bulb";
+
+  lights.appendChild(bulb);
+
+}
+
+/* ==========================
+   MUSIC PLAYER
+========================== */
+
+const player = new Audio("all-in-one-carol.mp3");
+
+player.volume = 0.5;
+player.preload = "metadata";
+
+let playing = false;
+
+function playMusic() {
+
+  player.play()
+
+    .then(() => {
+
+      playing = true;
+      updateMusicUI();
+
+      document.getElementById("status").textContent =
+        "♫ Playing All In One Christmas Carol";
+
+    })
+
+    .catch(error => {
+
+      playing = false;
+      updateMusicUI();
+
+      document.getElementById("status").textContent =
+        "Unable to play. Check your MP3 filename and folder.";
+
+      console.error(error);
+
+    });
+
+}
+
+function pauseMusic() {
+
+  player.pause();
+
+  playing = false;
+
+  updateMusicUI();
+
+  document.getElementById("status").textContent =
+    "Music Paused";
+
+}
+
+function toggleMusic() {
+
+  if(playing) {
+
+    pauseMusic();
+
+  } else {
+
+    playMusic();
+
+  }
+
+}
+
+function setVolume(value) {
+
+  player.volume = Number(value);
+
+}
+
+function updateMusicUI() {
+
+  document.getElementById("playBtn").textContent =
+    playing ? "⏸" : "▶";
+
+  document.getElementById("visualizer")
+    .classList.toggle("active", playing);
+
+}
+
+player.addEventListener("play", () => {
+
+  playing = true;
+  updateMusicUI();
+
+});
+
+player.addEventListener("pause", () => {
+
+  playing = false;
+  updateMusicUI();
+
+});
+
+player.addEventListener("ended", () => {
+
+  playing = false;
+  updateMusicUI();
+
+  document.getElementById("status").textContent =
+    "Christmas Caroling Mix Finished";
+
+});
+
+player.addEventListener("error", () => {
+
+  playing = false;
+  updateMusicUI();
+
+  document.getElementById("status").textContent =
+    "MP3 not found. Check all-in-one-carol.mp3";
+
+});
+
+/* ==========================
+   ENTER WEBSITE
+========================== */
+
+function enterSite() {
+
+  document.getElementById("intro")
+    .classList.add("hidden");
+
+  playMusic();
+
+}
+
+/* ==========================
+   NAVIGATION
+========================== */
+
+function goTo(id) {
+
+  document.getElementById(id).scrollIntoView({
+    behavior: "smooth"
+  });
+
+}
+
+/* ==========================
+   FALLING SNOW
+========================== */
+
+const canvas = document.getElementById("snow");
+
+const ctx = canvas.getContext("2d");
+
+let flakes = [];
+
+function resizeSnow() {
+
+  const dpr = Math.min(
+    window.devicePixelRatio || 1,
+    2
+  );
+
+  canvas.width = window.innerWidth * dpr;
+  canvas.height = window.innerHeight * dpr;
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  flakes = Array.from({length: 150}, () => ({
+
+    x: Math.random() * window.innerWidth,
+
+    y: Math.random() * window.innerHeight,
+
+    radius: Math.random() * 3 + 1,
+
+    speed: Math.random() * 2 + 0.5,
+
+    drift: Math.random() * 1 - 0.5
+
+  }));
+
+}
+
+function animateSnow() {
+
+  ctx.clearRect(
+    0,
+    0,
+    window.innerWidth,
+    window.innerHeight
+  );
+
+  flakes.forEach(f => {
+
+    ctx.beginPath();
+
+    ctx.fillStyle = "rgba(255,255,255,0.85)";
+
+    ctx.shadowBlur = 8;
+
+    ctx.shadowColor = "white";
+
+    ctx.arc(
+      f.x,
+      f.y,
+      f.radius,
+      0,
+      Math.PI * 2
+    );
+
+    ctx.fill();
+
+    f.y += f.speed;
+
+    f.x += f.drift;
+
+    if(f.y > window.innerHeight) {
+
+      f.y = -5;
+
+      f.x = Math.random() * window.innerWidth;
+
+    }
+
+    if(f.x > window.innerWidth) {
+      f.x = 0;
+    }
+
+    if(f.x < 0) {
+      f.x = window.innerWidth;
+    }
+
+  });
+
+  requestAnimationFrame(animateSnow);
+
+}
+
+window.addEventListener("resize", resizeSnow);
+
+resizeSnow();
+
+animateSnow();
+
+</script>
+
+</body>
+</html>
