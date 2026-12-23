@@ -976,7 +976,7 @@ footer strong { color: var(--gold); }
   height: auto;
   position: relative;
   left: -20px;
-  top: -5px;
+  top: 25px;
   bottom: -10;
   object-fit: contain;
 }
@@ -1072,7 +1072,7 @@ footer strong { color: var(--gold); }
 <header>
   <div class="logo">
     <img src="jevvz hat.png" class="my-logo" alt="My Logo">
-    <span class="tree-icon">🎄</span>
+    <span class="tree-icon"></span>
 
     <div class="logo-text">
       CHRISTMAS CAROLING
@@ -1526,37 +1526,76 @@ function goTo(id) {
   });
 }
 
-/* LIVE COUNTDOWN - PHILIPPINE TIME */
+/* LIVE COUNTDOWN - AUTOMATIC YEARLY PHILIPPINE TIME */
 
-const christmasTarget = Date.UTC(2026, 11, 24, 16, 0, 0);
-const newYearTarget = Date.UTC(2026, 11, 31, 16, 0, 0);
+const MANILA_OFFSET = 8 * 60 * 60 * 1000;
 
 let serverTimeOffset = 0;
 let timeSyncSucceeded = false;
-let syncStartedAt = 0;
+let serverTimeBase = 0;
+let serverPerfBase = 0;
 
 function getAccurateNow() {
   if (timeSyncSucceeded) {
-    return Date.now() + serverTimeOffset;
+    return serverTimeBase + (performance.now() - serverPerfBase);
   }
 
   return Date.now();
 }
 
-function updateCountdown(target, prefix, finishedId) {
+// Get the current year in Philippine Time
+function getManilaYear(now) {
+  return new Date(now + MANILA_OFFSET).getUTCFullYear();
+}
+
+// Christmas target: December 25, 12:00 AM Philippine Time
+function getNextChristmasTarget(now) {
+  let year = getManilaYear(now);
+
+  let target = Date.UTC(year, 11, 24, 16, 0, 0);
+
+  if (now > target) {
+    year++;
+    target = Date.UTC(year, 11, 24, 16, 0, 0);
+  }
+
+  return {
+    target: target,
+    year: year
+  };
+}
+
+// New Year target: January 1, 12:00 AM Philippine Time
+function getNextNewYearTarget(now) {
+  let year = getManilaYear(now);
+
+  let target = Date.UTC(year, 11, 31, 16, 0, 0);
+
+  if (now > target) {
+    year++;
+    target = Date.UTC(year, 11, 31, 16, 0, 0);
+  }
+
+  return {
+    target: target,
+    year: year + 1
+  };
+}
+
+function updateCountdown(target, prefix, finishedId, message) {
   const difference = target - getAccurateNow();
 
   const finishedElement = document.getElementById(finishedId);
-  const timerElements = [
-    "Days", "Hours", "Minutes", "Seconds"
-  ];
 
   if (difference <= 0) {
-    timerElements.forEach(unit => {
-      document.getElementById(prefix + unit).textContent = "00";
-    });
+    document.getElementById(prefix + "Days").textContent = "00";
+    document.getElementById(prefix + "Hours").textContent = "00";
+    document.getElementById(prefix + "Minutes").textContent = "00";
+    document.getElementById(prefix + "Seconds").textContent = "00";
 
+    finishedElement.textContent = message;
     finishedElement.classList.remove("hidden");
+
     return;
   }
 
@@ -1592,25 +1631,62 @@ function updateCountdown(target, prefix, finishedId) {
 }
 
 function updateAllCountdowns() {
-  updateCountdown(
-    christmasTarget,
-    "christmas",
-    "christmasFinished"
-  );
+  const now = getAccurateNow();
+
+  // CHRISTMAS
+  const christmas = getNextChristmasTarget(now);
+
+  document.querySelector(
+    "#christmasFinished"
+  ).textContent = "🎅 Merry Christmas " + christmas.year + "!";
+
+  document.querySelector(
+    "#christmasFinished"
+  ).classList.add("hidden");
+
+  document.querySelector(
+    "#christmasDays"
+  ).closest(".countdown-card")
+   .querySelector(".countdown-date").textContent =
+    "December 25, " + christmas.year;
 
   updateCountdown(
-    newYearTarget,
+    christmas.target,
+    "christmas",
+    "christmasFinished",
+    "🎅 Merry Christmas " + christmas.year + "!"
+  );
+
+  // NEW YEAR
+  const newYear = getNextNewYearTarget(now);
+
+  document.querySelector(
+    "#newYearFinished"
+  ).textContent = "🎉 Happy New Year " + newYear.year + "!";
+
+  document.querySelector(
+    "#newYearFinished"
+  ).classList.add("hidden");
+
+  document.querySelector(
+    "#newYearDays"
+  ).closest(".countdown-card")
+   .querySelector(".countdown-date").textContent =
+    "December 31, " + (newYear.year - 1);
+
+  updateCountdown(
+    newYear.target,
     "newYear",
-    "newYearFinished"
+    "newYearFinished",
+    "🎉 Happy New Year " + newYear.year + "!"
   );
 }
 
+// Synchronize with online Philippine Time
 async function synchronizePhilippineTime() {
   const status = document.getElementById("countdownStatus");
 
   try {
-    const requestStarted = Date.now();
-
     const response = await fetch(
       "https://worldtimeapi.org/api/timezone/Asia/Manila",
       { cache: "no-store" }
@@ -1622,19 +1698,14 @@ async function synchronizePhilippineTime() {
 
     const data = await response.json();
 
-    const requestFinished = Date.now();
-
-    if (!data.unixtime) {
+    if (!Number.isFinite(data.unixtime)) {
       throw new Error("Invalid time response");
     }
 
-    const estimatedServerTime =
-      (data.unixtime * 1000) +
-      ((requestFinished - requestStarted) / 2);
+    serverTimeBase = data.unixtime * 1000;
+    serverPerfBase = performance.now();
 
-    serverTimeOffset = estimatedServerTime - requestFinished;
     timeSyncSucceeded = true;
-    syncStartedAt = performance.now();
 
     status.textContent =
       "✓ Philippine Time synchronized online (UTC+8)";
@@ -1647,24 +1718,26 @@ async function synchronizePhilippineTime() {
     status.textContent =
       "Using your device clock (Philippine Time UTC+8).";
 
-    console.warn("Online time synchronization unavailable:", error);
+    console.warn(
+      "Online time synchronization unavailable:",
+      error
+    );
+
+    updateAllCountdowns();
   }
 }
 
-// Display countdown immediately
+// Start countdown immediately
 updateAllCountdowns();
 
 // Update every second
 setInterval(updateAllCountdowns, 1000);
 
-// Synchronize online time when page loads
+// Synchronize online time
 synchronizePhilippineTime();
 
-// Retry synchronization every 5 minutes if successful,
-// or every 30 seconds if the time server is unavailable.
-setInterval(() => {
-  synchronizePhilippineTime();
-}, 300000);
+// Recheck online time every 5 minutes
+setInterval(synchronizePhilippineTime, 300000);
 
 /* FALLING SNOW */
 
